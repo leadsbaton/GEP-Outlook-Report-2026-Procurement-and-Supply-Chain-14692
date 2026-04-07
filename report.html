@@ -137,7 +137,7 @@
         const EMAIL_SERVICE_ID = "service_z09fuxl";
         const EMAIL_TEMPLATE_ID = "template_sgg6gwp";
 
-        const MP4_URL = "https://dzceab466r34n.cloudfront.net/DBTA/Revolutionizing-Travel--Oracle-Webinar.mp4";
+        const PDF_URL = "https://leadsbaton.github.io/GEP-Outlook-Report-2026-Procurement-and-Supply-Chain-14692/assets/pdf/GEP-Outlook-Report-2026-Procurement-and-Supply-Chain-.pdf";
 
         /* ---------------------------------------------------------
            Boot
@@ -230,9 +230,15 @@
                 showToast("Success! Your download will start now.");
                 form.classList.add('hidden');
 
-                // 3. Open the video link in a new browser tab
-                // Use '_blank' to keep your website open, or '_self' to redirect the current page
-                window.open(MP4_URL, '_blank');
+                // Start PDF download after a short delay to ensure toast is seen
+                setTimeout(() => {
+                    const link = document.createElement('a');
+                    link.href = PDF_URL;
+                    link.download = PDF_URL.split('/').pop();
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                }, 1500);
 
             } catch (err) {
                 console.error('EmailJS Error:', err);
